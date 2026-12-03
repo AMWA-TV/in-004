@@ -8,7 +8,7 @@ _(c) AMWA 2026, CC Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)_
 - Multiple MXL domains can co-exist on the same host but each MXL domain exists only on one host (because it is a unique folder in the individual file system. The same path could exist on another host, but it would still be a different domain). 
 - One or more MXL domains on a host can be mapped into the containers that host the media functions during deployment. 
 - The path where the MXL domain is mapped need not be the same across different media function containers.
-- To be able to uniquely identify a domain, each domain contains a file “domain\_def.json” (see [AMWA BCP-007-03: NMOS With MXL](https://specs.amwa.tv/bcp-007-03/)) which needs to be created by the entity creating the MXL Domain (folder).
+- Each MXL domain must have an MXL domain ID that is not used by any other MXL domain, whether on the same host or another host. The MXL domain ID is a UUID defined in a "domain\_def.json" file at the root of the MXL domain folder (see [AMWA BCP-007-03: NMOS With MXL](https://specs.amwa.tv/bcp-007-03/latest/NMOS-With-MXL/#mxl-domain-volume-and-identity-mapping)). The entity that creates the MXL domain is responsible for creating this "domain\_def.json" file and assigning its MXL domain ID.
 
 ## Usage
 
