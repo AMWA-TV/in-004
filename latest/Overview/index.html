@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.3">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
       
       
@@ -327,53 +327,6 @@
 <li>Different MXL domains for different productions.</li>
 <li>Access control can be enforced by mapping only those MXL domains into a container that the media function needs access to or by means of UNIX file system permissions which give more granular control. </li>
 </ul>
-<h2 id="domain-group">Domain Group</h2>
-<ul>
-<li>Since MXLDomains cannot span more than one host, an orchestration/control system may chose to establish a Domain Group that is a logical grouping of MXLDomain(s) (e.g. with similar access rights) possibly on different hosts. This does not imply replication of all the flows in the MXLDomain.</li>
-</ul>
-<pre class="mermaid"><code>%% IN-004 "MXL Domains" and "Domain Group"
-%% Mermaid subgraphs can't overlap, so the domain group is drawn as a node linked to its member domains, not a box.
-%% Host 2's pcr domain and flows A and B are the ones used in connect-sequence and monitoring-sequence.
-flowchart TB
-    subgraph host1 [Host 1]
-        mf1["Media function&lt;br/&gt;container"]
-        subgraph h1pcr [MXL domain: pcr]
-            h1def["domain_def.json"]
-        end
-        subgraph h1gal [MXL domain: gallery]
-            h1gdef["domain_def.json"]
-        end
-    end
-
-    subgraph host2 [Host 2]
-        mf2["Media function&lt;br/&gt;container"]
-        subgraph h2pcr [MXL domain: pcr]
-            h2def["domain_def.json"]
-            fa[("flow A")]
-            fb[("flow B")]
-        end
-    end
-
-    domainGroup["Domain Group: logical grouping of MXL domains"]
-
-    mf1 --&gt;|mapped| h1pcr
-    mf2 --&gt;|mapped| h2pcr
-    h1pcr -.- domainGroup
-    h2pcr -.- domainGroup
-
-    classDef host fill:#F4F3EE,stroke:#A8A69C,color:#2C2C2A
-    classDef domain fill:#FFFFFF,stroke:#0F6E56,stroke-width:2px,color:#085041
-    classDef inDomainGroup fill:#EEEDFE,stroke:#534AB7,stroke-width:2px,stroke-dasharray:5 5,color:#3C3489
-    classDef mf fill:#E1F5EE,stroke:#0F6E56,stroke-width:2px,color:#085041
-    classDef file fill:#FFFFFF,stroke:#B4B2A9,color:#444441
-    classDef flow fill:#FFFFFF,stroke:#534AB7,color:#3C3489
-    class host1,host2 host
-    class h1gal domain
-    class h1pcr,h2pcr,domainGroup inDomainGroup
-    class mf1,mf2 mf
-    class h1def,h1gdef,h2def file
-    class fa,fb flow
-    linkStyle 2,3 stroke:#534AB7,stroke-width:2px</code></pre>
 <h1 id="mxl-flows">MXL Flows</h1>
 <ul>
 <li>Media functions may need to create additional or new flows during runtime for a variety of reasons:  </li>
@@ -695,7 +648,7 @@ sequenceDiagram
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.footer"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
         <script src="../javascripts/amwa-branding.js"></script>
