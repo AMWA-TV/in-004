@@ -11,15 +11,15 @@
   "show_in_index": false,
   "intro": {
     "what_does_it_do": [
-      "Defines the functional and non-functional requirements for a control API that manages [MXL](https://dmf-mxl.github.io/mxl/) Readers and Writers in a DMF environment.",
-      "Builds on [IN-001](https://specs.amwa.tv/in-001/)",
-      "Identifies gaps for further work"
+      "Describes requirements and guidance for orchestrating MXL domains and flows used by DMF media functions.",
+      "Covers domain organization, flow connections and lifecycle, replication and inter-host bandwidth, and monitoring of readers and writers.",
+      "Includes configuration and sequence-diagram examples for flow connections and monitoring."
     ],
     "why_does_it_matter": [
-      "MXL does not define a control API, so documenting requirements will help promote interoperability."
+      "Provides shared expectations for coordinating MXL flows across media functions and hosts, including handling flow changes and reporting operational errors."
     ],
     "how_does_it_work": [
-      "Gives requirements for setting paramters and querying status of MXL Writers and Readers."
+      "Sets out guidance for domain setup and access, static and runtime flow connections, replication, reader and writer behavior, and monitoring statuses and counters."
     ]
   }
 }
