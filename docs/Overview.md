@@ -4,11 +4,11 @@ _(c) AMWA 2026, CC Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)_
 
 # MXL Domains
 
-- An MXL domain is a folder in a tmpfs backed volume or filesystem that contains flows and grains (see [MXL Architecture](https://github.com/dmf-mxl/mxl/blob/main/docs/Architecture.md)). 
-- Multiple MXL domains can co-exist on the same host but each MXL domain exists only on one host (because it is a unique folder in the individual file system. The same path could exist on another host, but it would still be a different domain). 
+- An MXL domain is a directory in a tmpfs backed volume or filesystem that contains flows and grains (see [MXL Architecture](https://github.com/dmf-mxl/mxl/blob/main/docs/Architecture.md)). 
+- Multiple MXL domains can co-exist on the same host but each MXL domain exists only on one host (because it is a unique directory in the individual file system. The same path could exist on another host, but it would still be a different domain). 
 - One or more MXL domains on a host can be mapped into the containers that host the media functions during deployment. 
 - The path where the MXL domain is mapped need not be the same across different media function containers.
-- Each MXL domain must have an MXL domain ID that is not used by any other MXL domain, whether on the same host or another host. The MXL domain ID is a UUID defined in a "domain\_def.json" file at the root of the MXL domain folder (see [AMWA BCP-007-03: NMOS With MXL](https://specs.amwa.tv/bcp-007-03/latest/NMOS-With-MXL/#mxl-domain-volume-and-identity-mapping)). The entity that creates the MXL domain is responsible for creating this "domain\_def.json" file and assigning its MXL domain ID.
+- Each MXL domain must have an MXL domain ID that is not used by any other MXL domain, whether on the same host or another host. The MXL domain ID is a UUID defined in a `domain_def.json` file at the root of the MXL domain directory (see [AMWA BCP-007-03: NMOS With MXL](https://specs.amwa.tv/bcp-007-03/latest/NMOS-With-MXL/#mxl-domain-volume-and-identity-mapping)). The entity that creates the MXL domain is responsible for creating this `domain_def.json` file and assigning its MXL domain ID.
 
 ## Usage
 
@@ -30,7 +30,7 @@ _(c) AMWA 2026, CC Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)_
 - If the technical parameters of a flow change, the existing flow needs to be removed and a new flow (with a different flowID) needs to be created. If that is the case, the Media Function should notify the orchestration/control system that the writer is now writing a different flowID so that it can decide on the necessary actions:  
   - inform the readers that were reading the original flow to now read the new flow
   - change the setup of the replication to now replicate the new flow instead of the original flow
-- When a writer shuts down, it needs to remove the flow folder and all its contents from the file system. Readers need to be able to cope with flows disappearing.  
+- When a writer shuts down, it needs to remove the flow directory and all its contents from the file system. Readers need to be able to cope with flows disappearing.  
 - To prevent writers from deleting data that has not been read yet by readers downstream, they wait for at least one length of the ring buffer after having written the last data before shutting down and deleting the ring buffer.  
 - The MXL SDK provides a function to clean the filesystem of any flow directories left over from writers that have not exited gracefully. This function needs to be called either periodically (e.g. a cron job) or when the need arises (e.g. through a watchdog) depending on the requirements of the concrete system.
 
@@ -73,7 +73,7 @@ receivers:
 
 This adds to behaviour described in IN-001:
 
-- **When instructed to stop, an MXLWriter must stop writing data immediately and must stop advancing the head index. The flow folder must not be deleted.**
+- **When instructed to stop, an MXLWriter must stop writing data immediately and must stop advancing the head index. The flow directory must not be deleted.**
 - When instructed to stop, an MXLReader must stop reading data immediately.
 - When instructed to (re-)start, an MXLReader must start reading according to the guidance in the the MXL documentation.
 - When instructed to (re-)start, an MXLWriter must start writing according to the guidance in the the MXL documentation.
@@ -83,8 +83,8 @@ flowchart TB
     subgraph Writer["MXLWriter"]
         direction LR
         WRun["Running<br/>Writing data and advancing head"]
-        WStop["Stopped<br/>No writing<br/>Head index not advancing<br/>Flow folder retained"]
-        WEnd["Shut down<br/>Flow folder removed"]
+        WStop["Stopped<br/>No writing<br/>Head index not advancing<br/>Flow directory retained"]
+        WEnd["Shut down<br/>Flow directory removed"]
 
         WRun -->|Stop| WStop
         WStop -->|Restart| WRun
